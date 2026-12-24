@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net"><diagram id="d1" name="Страница 1"><mxGraphModel dx="800" dy="600" page="1" pageWidth="1700" pageHeight="820"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="user" value="User&#10;id: int [pk]
+username: varchar
+email: varchar
+created: datetime
+active: boolean" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=0;startSize=30;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40" y="560" width="360" height="184" as="geometry"/></mxCell><mxCell id="plat" value="Platform&#10;id: int [pk]
+name: varchar
+created: datetime
+owner_id: int [ref User.id]
+address_id: int [ref Address.id]" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=0;startSize=30;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="480" y="560" width="400" height="184" as="geometry"/></mxCell><mxCell id="addr" value="Address&#10;id: int [pk]
+line_1: varchar
+city: varchar
+country: varchar
+latitude: float
+longitude: float
+ip: ip" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=0;startSize=30;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="480" y="120" width="400" height="236" as="geometry"/></mxCell><mxCell id="sens" value="Sensor&#10;id: int [pk]
+name: varchar
+uuid: uuid
+created: datetime
+platform_id: int [ref Platform.id]" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=0;startSize=30;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="960" y="560" width="340" height="184" as="geometry"/></mxCell><mxCell id="meas" value="Measurement&#10;id: int [pk]
+value: float8
+created: datetime
+sensor_id: int [ref Sensor.id]" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=0;startSize=30;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1330" y="560" width="320" height="158" as="geometry"/></mxCell><mxCell id="e_user_plat" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="user" target="plat"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e_plat_addr" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="plat" target="addr"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e_plat_sens" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="plat" target="sens"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e_sens_meas" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="sens" target="meas"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
